@@ -59,6 +59,20 @@ class MyFactorySoapApi
 		return $this->client->CreateSalesOrder($this->request);
 	}
 
+	public function createPurchaseOrder(array $requestData)			//	keys: OrderTypeID, Supplier[SupplierID], ReferenceOrderNumber, PurchaseOrderPositions, ...
+	{
+		$this->setRequestData(['PurchaseOrder' => $requestData]);
+
+		return $this->client->CreatePurchaseOrder($this->request);
+	}
+
+	public function getPurchaseOrdersByCondition(array $requestData)	//	keys: OrderID, OrderNumber, SupplierID, OrderDateFrom, OrderDateTo, OrderTypeID, ManualOrderStateID
+	{
+		$this->setRequestData(['PurchaseOrderCondition' => $requestData]);
+
+		return $this->client->GetPurchaseOrdersByCondition($this->request);
+	}
+
 	public function createProduct(array $requestData)					//	keys: Product[ProductID, ProductNumber, Name1, Name2, ...]
 	{
 		if (!isset($requestData['Product']['ProductNumber'])) {
