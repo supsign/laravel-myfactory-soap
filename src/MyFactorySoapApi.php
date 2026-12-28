@@ -73,6 +73,20 @@ class MyFactorySoapApi
 		return $this->client->GetPurchaseOrdersByCondition($this->request);
 	}
 
+	public function processPurchaseOrder(int $orderId, array $requestData)	//	führt den Beleg $orderId weiter, etwa WE → RE; keys wie createPurchaseOrder, Positionen des Quellbelegs mit OrderPosID
+	{
+		$this->setRequestData(['OrderID' => $orderId, 'PurchaseOrder' => $requestData]);
+
+		return $this->client->ProcessPurchaseOrder($this->request);
+	}
+
+	public function getBankDataS()										//	alle Bankverbindungen, auch die der Lieferanten: SupplierID, QRIBAN, InActive, ...
+	{
+		$this->setRequestData([]);
+
+		return $this->client->GetBankDataS($this->request);
+	}
+
 	public function createProduct(array $requestData)					//	keys: Product[ProductID, ProductNumber, Name1, Name2, ...]
 	{
 		if (!isset($requestData['Product']['ProductNumber'])) {
