@@ -153,6 +153,38 @@ class MyFactorySoapApi
 		return $this->response->GetDiscountListsResult->DiscountLists->DiscountList;
 	}
 
+	public function getHiringTimeTypes()								//	Zeittypen mit den erlaubten Aktivitäten und Entitäten
+	{
+		$this->setRequestData([]);
+
+		return $this->client->GetHiringTimeTypes($this->request);
+	}
+
+	public function getProjectActivities()
+	{
+		$this->setRequestData([]);
+
+		return $this->client->GetProjectActivities($this->request);
+	}
+
+	public function getHiringTimes(array $requestData)				//	keys: WorkingDateFrom, WorkingDateTo, ResourceID, EntityID, RecordID, TimeTypeID, ActivityID; 0 heisst alle
+	{
+		$this->setRequestData(['HiringTimeCondition' => $requestData]);
+
+		return $this->client->GetHiringTimes($this->request);
+	}
+
+	/**
+	 * Legt immer einen neuen Zeiteintrag an. IsCalculated heisst «schon verrechnet», nicht «Berechnen»:
+	 * mit true liesse der nächste Lieferschein den Eintrag aus.
+	 */
+	public function putHiringTime(array $requestData)				//	keys: TimeTypeID, ActivityID, WorkingDate, StartTime, EndTime, Amount, ResourceID, EntityID (6100 Projekt, 7600 Supportfall), RecordID, EntryDesc
+	{
+		$this->setRequestData(['HiringTime' => ['EntryID' => 0, 'IsCalculated' => false] + $requestData]);
+
+		return $this->client->PutHiringTime($this->request);
+	}
+
 	public function getMainSuppliers() 
 	{
 		$this->response = $this->client->GetMainSuppliers($this->request);
