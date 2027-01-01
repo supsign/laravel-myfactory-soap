@@ -1,7 +1,5 @@
 <?php
 
-//	Selbsttest der Zeiteinträge ohne myfactory:  php tests/hiring-time.php
-
 use Supsign\LaravelMfSoap\MyFactorySoapApi;
 
 require __DIR__.'/../src/MyFactorySoapApi.php';
@@ -26,7 +24,6 @@ $client = new class
 	}
 };
 
-//	Ohne Konstruktor: der lädt die WSDL aus dem Live-System
 $reflection = new ReflectionClass(MyFactorySoapApi::class);
 $api = $reflection->newInstanceWithoutConstructor();
 $api->client = $client;
