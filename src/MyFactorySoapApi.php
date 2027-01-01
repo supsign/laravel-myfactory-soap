@@ -153,6 +153,34 @@ class MyFactorySoapApi
 		return $this->response->GetDiscountListsResult->DiscountLists->DiscountList;
 	}
 
+	public function getHiringTimeTypes()
+	{
+		$this->setRequestData([]);
+
+		return $this->client->GetHiringTimeTypes($this->request);
+	}
+
+	public function getProjectActivities()
+	{
+		$this->setRequestData([]);
+
+		return $this->client->GetProjectActivities($this->request);
+	}
+
+	public function getHiringTimes(array $requestData)
+	{
+		$this->setRequestData(['HiringTimeCondition' => $requestData]);
+
+		return $this->client->GetHiringTimes($this->request);
+	}
+
+	public function putHiringTime(array $requestData)
+	{
+		$this->setRequestData(['HiringTime' => ['EntryID' => 0, 'IsCalculated' => false] + $requestData]);
+
+		return $this->client->PutHiringTime($this->request);
+	}
+
 	public function getMainSuppliers() 
 	{
 		$this->response = $this->client->GetMainSuppliers($this->request);
